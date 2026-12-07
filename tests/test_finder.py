@@ -53,6 +53,20 @@ def test_locate_medium_range_nodd_source():
     assert "medium_range_mem1" in cycles[0].files[0].url
 
 
+def test_aws_source_builds_public_bucket_urls():
+    finder = NwmFinder()
+    init_time = datetime(2026, 12, 4, 0, tzinfo=timezone.utc)
+    forecast = finder.locate("short_range", "AWS", init_time=init_time)[0]
+    analysis = finder.locate("analysis_assim_tm0", "AWS", init_time=init_time)[0]
+    assert forecast.files[0].url == (
+        "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261204/short_range/"
+        "nwm.t00z.short_range.channel_rt.f001.conus.nc"
+    )
+    assert analysis.files[0].url.endswith(
+        "/analysis_assim/nwm.t00z.analysis_assim.channel_rt.tm00.conus.nc"
+    )
+
+
 def test_find_latest_cycle_treats_403_as_not_found(monkeypatch):
     from nwmfinder import _http
 

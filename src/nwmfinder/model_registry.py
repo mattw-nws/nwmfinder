@@ -3,7 +3,7 @@
 Each :class:`ModelVariant` describes the cadence/lead-time structure of a model
 (e.g. short_range, medium_range_mem1, analysis_assim...) and one or more
 :class:`SourceTemplate` entries, keyed by an explicit source id (e.g.
-``"NOMADS"``, ``"NODD"``, ``"RETRO"``), describing how to build a URL for that
+``"NOMADS"``, ``"NODD"``, ``"AWS"``, ``"RETRO"``), describing how to build a URL for that
 model at a particular source.
 
 Path templates are plain ``str.format`` templates evaluated with keyword
@@ -102,6 +102,7 @@ class ModelVariant:
 
 _NOMADS_BASE = "https://nomads.ncep.noaa.gov/pub/data/nccf/com/nwm/v{version}/"
 _NODD_BASE = "https://storage.googleapis.com/national-water-model/"
+_AWS_BASE = "https://noaa-nwm-pds.s3.amazonaws.com/"
 _RETRO_BASE = "https://s3.amazonaws.com/noaa-nwm-retrospective-3-0-pds/CONUS/netcdf/"
 
 # Forward-looking forecast file (f### lead hour). `domain` and `fnum_width` are
@@ -157,6 +158,7 @@ MODEL_REGISTRY: dict[str, ModelVariant] = {
         land_dt_h=1,
         sources={
             "NOMADS": SourceTemplate(_NOMADS_BASE, _FORECAST_CHANNEL_RT, _FORECAST_TERRAIN_RT, _FORECAST_LAND, version="3.1"),
+            "AWS": SourceTemplate(_AWS_BASE, _FORECAST_CHANNEL_RT, _FORECAST_TERRAIN_RT, _FORECAST_LAND, version="3.1"),
         },
     ),
     "short_range_hawaii": ModelVariant(
@@ -173,6 +175,7 @@ MODEL_REGISTRY: dict[str, ModelVariant] = {
         land_dt_h=1,
         sources={
             "NOMADS": SourceTemplate(_NOMADS_BASE, _FORECAST_CHANNEL_RT, _FORECAST_TERRAIN_RT, _FORECAST_LAND, version="3.1"),
+            "AWS": SourceTemplate(_AWS_BASE, _FORECAST_CHANNEL_RT, _FORECAST_TERRAIN_RT, _FORECAST_LAND, version="3.1"),
         },
     ),
     "medium_range_mem1": ModelVariant(
@@ -188,6 +191,7 @@ MODEL_REGISTRY: dict[str, ModelVariant] = {
         sources={
             "NOMADS": SourceTemplate(_NOMADS_BASE, _FORECAST_CHANNEL_RT, _FORECAST_TERRAIN_RT, _FORECAST_LAND, version="3.1"),
             "NODD": SourceTemplate(_NODD_BASE, _FORECAST_CHANNEL_RT, _FORECAST_TERRAIN_RT, _FORECAST_LAND, version="3.1", ssl_verify=False),
+            "AWS": SourceTemplate(_AWS_BASE, _FORECAST_CHANNEL_RT, _FORECAST_TERRAIN_RT, _FORECAST_LAND, version="3.1"),
         },
     ),
     "medium_range_blend": ModelVariant(
@@ -202,6 +206,7 @@ MODEL_REGISTRY: dict[str, ModelVariant] = {
         sources={
             "NOMADS": SourceTemplate(_NOMADS_BASE, _FORECAST_CHANNEL_RT, _FORECAST_TERRAIN_RT, _FORECAST_LAND, version="3.1"),
             "NODD": SourceTemplate(_NODD_BASE, _FORECAST_CHANNEL_RT, _FORECAST_TERRAIN_RT, _FORECAST_LAND, version="3.1"),
+            "AWS": SourceTemplate(_AWS_BASE, _FORECAST_CHANNEL_RT, _FORECAST_TERRAIN_RT, _FORECAST_LAND, version="3.1"),
         },
     ),
     "long_range_mem1": ModelVariant(
@@ -217,6 +222,7 @@ MODEL_REGISTRY: dict[str, ModelVariant] = {
         land_dt_h=6,
         sources={
             "NODD": SourceTemplate(_NODD_BASE, _FORECAST_CHANNEL_RT, land_path_template=_FORECAST_LAND, version="3.1"),
+            "AWS": SourceTemplate(_AWS_BASE, _FORECAST_CHANNEL_RT, land_path_template=_FORECAST_LAND, version="3.1"),
         },
     ),
     "analysis_assim": ModelVariant(
@@ -232,6 +238,7 @@ MODEL_REGISTRY: dict[str, ModelVariant] = {
         land_dt_h=1,
         sources={
             "NOMADS": SourceTemplate(_NOMADS_BASE, _ANALYSIS_CHANNEL_RT, _ANALYSIS_TERRAIN_RT, _ANALYSIS_LAND, version="3.1"),
+            "AWS": SourceTemplate(_AWS_BASE, _ANALYSIS_CHANNEL_RT, _ANALYSIS_TERRAIN_RT, _ANALYSIS_LAND, version="3.1"),
         },
     ),
     "analysis_assim_tm0": ModelVariant(
@@ -247,6 +254,7 @@ MODEL_REGISTRY: dict[str, ModelVariant] = {
         land_dt_h=1,
         sources={
             "NOMADS": SourceTemplate(_NOMADS_BASE, _ANALYSIS_CHANNEL_RT, _ANALYSIS_TERRAIN_RT, _ANALYSIS_LAND, version="3.1"),
+            "AWS": SourceTemplate(_AWS_BASE, _ANALYSIS_CHANNEL_RT, _ANALYSIS_TERRAIN_RT, _ANALYSIS_LAND, version="3.1"),
         },
     ),
     "analysis_assim_tm0_r24": ModelVariant(
@@ -263,6 +271,7 @@ MODEL_REGISTRY: dict[str, ModelVariant] = {
         runs=24,
         sources={
             "NOMADS": SourceTemplate(_NOMADS_BASE, _ANALYSIS_CHANNEL_RT, _ANALYSIS_TERRAIN_RT, _ANALYSIS_LAND, version="3.1"),
+            "AWS": SourceTemplate(_AWS_BASE, _ANALYSIS_CHANNEL_RT, _ANALYSIS_TERRAIN_RT, _ANALYSIS_LAND, version="3.1"),
         },
     ),
     "analysis_assim_hawaii_tm0_r24": ModelVariant(
@@ -280,6 +289,7 @@ MODEL_REGISTRY: dict[str, ModelVariant] = {
         runs=24,
         sources={
             "NOMADS": SourceTemplate(_NOMADS_BASE, _ANALYSIS_CHANNEL_RT, _ANALYSIS_TERRAIN_RT, _ANALYSIS_LAND, version="3.1"),
+            "AWS": SourceTemplate(_AWS_BASE, _ANALYSIS_CHANNEL_RT, _ANALYSIS_TERRAIN_RT, _ANALYSIS_LAND, version="3.1"),
         },
     ),
     "retrospective": ModelVariant(

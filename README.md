@@ -5,7 +5,8 @@ checking the availability of, and downloading [National Water Model (NWM)](https
 data files. It knows how to locate `channel_rt` (streamflow), `terrain_rt`, and `land` product
 files across NWM's various forecast configurations (short range, medium range, analysis & assimilation,
 long range) and the retrospective archive, from NOMADS, NOAA's Open Data Dissemination (NODD)
-program (Google Cloud Storage), or the NWM retrospective S3 archive.
+program (Google Cloud Storage or the public `noaa-nwm-pds` AWS S3 bucket), or the
+NWM retrospective S3 archive. Use source ID `AWS` for the public AWS bucket.
 
   - **Technology stack**: Python 3.10+. The `nwmfinder` package has no dependencies outside the
     Python standard library at runtime.
